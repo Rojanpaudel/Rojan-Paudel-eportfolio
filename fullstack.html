@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       ePortfolio — fullstack.html
+       Topic 01: Full Stack Development
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Stack Development | ePortfolio</title>
+  <meta name="description" content="Learn what Full Stack Development means, explore front-end vs back-end, and see a working architecture demo." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="ePortfolio home">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+        Full<span>Stack</span> ePortfolio
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fullstack.html" class="active">Full Stack</a></li>
+        <li><a href="html.html">HTML</a></li>
+        <li><a href="css.html">CSS</a></li>
+        <li><a href="bootstrap.html">Bootstrap</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header" role="banner">
+    <div class="page-header-glow" aria-hidden="true"></div>
+    <div class="page-header-container">
+      <p class="page-tag"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Topic 01</p>
+      <h1 class="page-title">Full Stack <span class="highlight">Development</span></h1>
+      <p class="page-desc">
+        An introduction to what it means to build both the client-side and server-side of a web application — and the technologies that connect them.
+      </p>
+      <div style="margin-top:1rem;">
+        <span class="badge badge-indigo"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Architecture</span>
+        <span class="badge badge-sky" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Front-end vs Back-end</span>
+        <span class="badge badge-green" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Live Demo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+
+    <!-- Section 1: What is Full Stack -->
+    <section class="section" aria-labelledby="what-is-fs">
+      <div class="container">
+        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
+          <div>
+            <p class="section-label"><i class="fa-solid fa-book" aria-hidden="true"></i> Explanation</p>
+            <h2 class="section-title" id="what-is-fs">What is Full Stack Development?</h2>
+            <p class="section-body">
+              Full Stack Development refers to the practice of working on both the <strong style="color:var(--sky)">front-end</strong> (what users see and interact with) and the <strong style="color:var(--emerald)">back-end</strong> (server, database, and application logic) of a web application.
+            </p>
+            <p class="section-body" style="margin-top:1rem;">
+              A Full Stack Developer is proficient in multiple technologies across the entire web development pipeline, capable of building a complete application from the user interface to the data layer.
+            </p>
+            <div class="info-box" style="margin-top:1.5rem;">
+              <strong style="color:var(--lavender);">Real-world example:</strong> When you log into a social media platform, the login form you see is front-end (HTML, CSS, JS), while the verification of your credentials against a database is back-end (server, SQL). A Full Stack Developer builds both halves.
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-filename">app.js — Node.js server</span>
+              </div>
+              <pre><code><span class="tok-kw">const</span> express = <span class="tok-fn">require</span>(<span class="tok-str">'express'</span>);
+<span class="tok-kw">const</span> app = <span class="tok-fn">express</span>();
+
+<span class="tok-cmt">// Back-end: handle API request</span>
+app.<span class="tok-fn">get</span>(<span class="tok-str">'/api/users'</span>, <span class="tok-kw">async</span> (req, res) =&gt; {
+  <span class="tok-kw">const</span> users = <span class="tok-kw">await</span> db.<span class="tok-fn">query</span>(
+    <span class="tok-str">'SELECT * FROM users'</span>
+  );
+  res.<span class="tok-fn">json</span>(users);
+});
+
+<span class="tok-cmt">// Front-end fetches this data</span>
+app.<span class="tok-fn">listen</span>(<span class="tok-num">3000</span>);</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Front-end vs Back-end -->
+    <section class="section section-alt" aria-labelledby="febe-title">
+      <div class="container">
+        <p class="section-label" style="justify-content:center;display:flex;"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Comparison</p>
+        <h2 class="section-title text-center" id="febe-title" style="margin-bottom:2rem;">Front-End vs Back-End</h2>
+
+        <div class="split-compare fade-in" role="region" aria-label="Front-end and back-end comparison">
+          <div class="split-side side-frontend">
+            <p class="split-label"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Front-End (Client-Side)</p>
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:var(--sky);">1</span>
+                <p class="step-content"><strong>Languages:</strong> HTML, CSS, JavaScript</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:var(--sky);">2</span>
+                <p class="step-content"><strong>Frameworks:</strong> React, Vue.js, Angular, Bootstrap</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:var(--sky);">3</span>
+                <p class="step-content"><strong>Focus:</strong> UI/UX, layout, responsiveness, interactivity</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:var(--sky);">4</span>
+                <p class="step-content"><strong>Runs in:</strong> The user's web browser</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-side side-backend">
+            <p class="split-label"><i class="fa-solid fa-server" aria-hidden="true"></i> Back-End (Server-Side)</p>
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12);color:var(--emerald);">1</span>
+                <p class="step-content"><strong>Languages:</strong> Node.js, Python, PHP, Java, C#</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12);color:var(--emerald);">2</span>
+                <p class="step-content"><strong>Frameworks:</strong> Express, Django, Laravel, Spring</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12);color:var(--emerald);">3</span>
+                <p class="step-content"><strong>Focus:</strong> APIs, authentication, business logic, data</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12);color:var(--emerald);">4</span>
+                <p class="step-content"><strong>Runs on:</strong> Remote web servers and cloud platforms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Architecture Diagram -->
+    <section class="section" aria-labelledby="arch-title">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Architecture</p>
+        <h2 class="section-title" id="arch-title">Full Stack Architecture</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          A typical Full Stack application has several distinct layers that communicate with each other to deliver a seamless user experience.
+        </p>
+
+        <div class="arch-diagram fade-in" role="figure" aria-label="Full stack architecture diagram">
+          <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:1.5rem;">
+            Request / Response Flow
+          </p>
+
+          <div class="arch-layer" style="border-color:rgba(56,189,248,.35);color:var(--sky);">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span><strong>User</strong> — Opens browser, types URL</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></div>
+
+          <div class="arch-layer" style="border-color:rgba(99,102,241,.4);color:var(--lavender);">
+            <i class="fa-brands fa-html5" aria-hidden="true"></i>
+            <span><strong>Front-End</strong> — HTML · CSS · JavaScript (React / Vue)</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></div>
+
+          <div class="arch-layer" style="border-color:rgba(252,211,77,.3);color:var(--amber);">
+            <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+            <span><strong>HTTP / REST API</strong> — JSON data exchange</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></div>
+
+          <div class="arch-layer" style="border-color:rgba(52,211,153,.35);color:var(--emerald);">
+            <i class="fa-solid fa-server" aria-hidden="true"></i>
+            <span><strong>Back-End Server</strong> — Node.js / Express · Business logic</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></div>
+
+          <div class="arch-layer" style="border-color:rgba(251,113,133,.3);color:var(--rose);">
+            <i class="fa-solid fa-database" aria-hidden="true"></i>
+            <span><strong>Database</strong> — MySQL · PostgreSQL · MongoDB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Technologies -->
+    <section class="section section-alt" aria-labelledby="tech-title">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technologies</p>
+        <h2 class="section-title" id="tech-title">Full Stack Technology Landscape</h2>
+
+        <div class="grid-3" style="margin-top:2rem;">
+          <div class="card fade-in">
+            <div class="card-icon accent-sky"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
+            <h3 class="card-title">Front-End Technologies</h3>
+            <div class="tech-badges" style="margin-top:.75rem;">
+              <span class="tech-badge"><i class="fa-brands fa-html5" aria-hidden="true" style="color:var(--rose)"></i> HTML5</span>
+              <span class="tech-badge"><i class="fa-brands fa-css3-alt" aria-hidden="true" style="color:var(--sky)"></i> CSS3</span>
+              <span class="tech-badge"><i class="fa-brands fa-js" aria-hidden="true" style="color:var(--amber)"></i> JavaScript</span>
+              <span class="tech-badge"><i class="fa-brands fa-react" aria-hidden="true" style="color:var(--sky)"></i> React</span>
+              <span class="tech-badge"><i class="fa-brands fa-vuejs" aria-hidden="true" style="color:var(--emerald)"></i> Vue.js</span>
+            </div>
+          </div>
+
+          <div class="card fade-in delay-1">
+            <div class="card-icon accent-green"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3 class="card-title">Back-End Technologies</h3>
+            <div class="tech-badges" style="margin-top:.75rem;">
+              <span class="tech-badge"><i class="fa-brands fa-node-js" aria-hidden="true" style="color:var(--emerald)"></i> Node.js</span>
+              <span class="tech-badge"><i class="fa-brands fa-python" aria-hidden="true" style="color:var(--sky)"></i> Python</span>
+              <span class="tech-badge"><i class="fa-brands fa-php" aria-hidden="true" style="color:var(--indigo-lite)"></i> PHP</span>
+              <span class="tech-badge"><i class="fa-solid fa-bolt" aria-hidden="true" style="color:var(--amber)"></i> Express</span>
+              <span class="tech-badge"><i class="fa-solid fa-fire" aria-hidden="true" style="color:var(--rose)"></i> Django</span>
+            </div>
+          </div>
+
+          <div class="card fade-in delay-2">
+            <div class="card-icon accent-rose"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <h3 class="card-title">Databases & DevOps</h3>
+            <div class="tech-badges" style="margin-top:.75rem;">
+              <span class="tech-badge"><i class="fa-solid fa-table" aria-hidden="true" style="color:var(--sky)"></i> MySQL</span>
+              <span class="tech-badge"><i class="fa-solid fa-leaf" aria-hidden="true" style="color:var(--emerald)"></i> MongoDB</span>
+              <span class="tech-badge"><i class="fa-brands fa-docker" aria-hidden="true" style="color:var(--sky)"></i> Docker</span>
+              <span class="tech-badge"><i class="fa-brands fa-git-alt" aria-hidden="true" style="color:var(--rose)"></i> Git</span>
+              <span class="tech-badge"><i class="fa-brands fa-aws" aria-hidden="true" style="color:var(--amber)"></i> AWS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Career Opportunities -->
+    <section class="section" aria-labelledby="careers-title">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Career Paths</p>
+        <h2 class="section-title" id="careers-title">Career Opportunities</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          Full Stack Development opens doors to a wide range of high-demand roles across the technology industry.
+        </p>
+
+        <div class="grid-2" style="gap:1rem;">
+          <div class="career-card">
+            <div class="career-card-icon accent-indigo"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">Full Stack Developer</p>
+              <p class="career-card-desc">Builds entire web applications. Average salary £45–75k UK, $90–130k US.</p>
+            </div>
+          </div>
+          <div class="career-card">
+            <div class="career-card-icon accent-sky"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">Front-End Engineer</p>
+              <p class="career-card-desc">Specialises in UI/UX, accessibility, and performance optimisation.</p>
+            </div>
+          </div>
+          <div class="career-card">
+            <div class="career-card-icon accent-green"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">Back-End Engineer</p>
+              <p class="career-card-desc">Focuses on APIs, microservices, databases, and cloud infrastructure.</p>
+            </div>
+          </div>
+          <div class="career-card">
+            <div class="career-card-icon accent-rose"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">Software Architect</p>
+              <p class="career-card-desc">Designs system architecture and makes high-level technical decisions.</p>
+            </div>
+          </div>
+          <div class="career-card">
+            <div class="career-card-icon accent-amber"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">DevOps Engineer</p>
+              <p class="career-card-desc">Bridges development and operations; manages CI/CD pipelines.</p>
+            </div>
+          </div>
+          <div class="career-card">
+            <div class="career-card-icon" style="background:rgba(165,180,252,.1);color:var(--lavender);"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+            <div>
+              <p class="career-card-title">Technical Lead / CTO</p>
+              <p class="career-card-desc">Leads engineering teams with both technical depth and strategic vision.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Live Demo -->
+    <section class="section section-alt" aria-labelledby="demo-title">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-flask" aria-hidden="true"></i> Working Demo</p>
+        <h2 class="section-title" id="demo-title">Front-End ↔ Back-End Interaction</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          This demo simulates how a front-end fetches data from a back-end API endpoint. Click the button to send a <code style="font-family:var(--font-mono);color:var(--lavender);font-size:.85rem;">GET</code> request and receive a JSON response — just like a real web application.
+        </p>
+
+        <div class="demo-box" style="max-width:700px;">
+          <div class="demo-header">
+            <i class="fa-solid fa-circle" style="color:var(--emerald);font-size:.65rem;" aria-hidden="true"></i>
+            api.example.com &nbsp;/&nbsp; GET /api/team
+          </div>
+          <div class="demo-body">
+            <button id="fs-demo-btn" class="btn btn-primary" aria-label="Fetch team data from API">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Fetch Team Data
+            </button>
+            <div id="fs-demo-output" class="demo-output" aria-live="polite" role="status">
+              <span style="color:var(--text-muted);">// Response will appear here…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Reflection -->
+    <section class="section" aria-labelledby="reflect-title">
+      <div class="container" style="max-width:800px;">
+        <div class="reflection">
+          <h2 class="reflection-title" id="reflect-title">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            Reflection
+          </h2>
+          <p>
+            Studying Full Stack Development has fundamentally changed how I think about websites and web applications. Before this module, I perceived websites as single entities — now I see them as a collaboration between at least two distinct systems communicating over HTTP.
+          </p>
+          <p style="margin-top:1rem;">
+            Understanding the full stack means I can now make better architectural decisions: choosing where to process data (client vs server), how to structure APIs, and how to keep the front-end and back-end loosely coupled. This knowledge underpins everything else in this portfolio — HTML and CSS form the presentation layer, JavaScript adds dynamism, and Bootstrap accelerates the front-end workflow. Together, they represent the client-side slice of a full stack application.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Navigation -->
+    <div class="container">
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="index.html" class="page-nav-btn" aria-label="Go to previous page: Home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span class="nav-label">
+            <span class="nav-hint">Previous</span>
+            Home
+          </span>
+        </a>
+        <a href="html.html" class="page-nav-btn" aria-label="Go to next page: HTML">
+          <span class="nav-label" style="text-align:right;">
+            <span class="nav-hint">Next</span>
+            HTML
+          </span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-code" aria-hidden="true"></i> Full Stack ePortfolio</p>
+        <p class="footer-meta">Student Name Placeholder &nbsp;·&nbsp; Student ID: XXXXXXX</p>
+        <p class="footer-meta">Course: Full Stack Development &nbsp;·&nbsp; Academic Year 2024/25</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

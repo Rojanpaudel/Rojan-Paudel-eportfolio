@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       ePortfolio — javascript.html
+       Topic 05: JavaScript
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript | ePortfolio</title>
+  <meta name="description" content="Explore JavaScript — variables, functions, DOM manipulation, event handling, calculator, theme switcher, and to-do list." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ---- DOM demo highlight ---- */
+    #dom-target {
+      background: var(--surface-2);
+      border: 2px dashed rgba(99,102,241,.3);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #dom-target.highlighted {
+      background: rgba(99,102,241,.18);
+      border-color: var(--indigo);
+      color: var(--lavender);
+    }
+
+    /* ---- Event counter ---- */
+    #event-counter-box {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border-lite);
+      border-radius: var(--radius-md);
+    }
+    #event-count {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: linear-gradient(135deg, var(--indigo-lite), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+      margin: .5rem 0;
+    }
+
+    /* ---- Theme switcher buttons ---- */
+    .theme-btn {
+      padding: .5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .theme-btn:hover, .theme-btn.active {
+      border-color: var(--indigo);
+      background: rgba(99,102,241,.15);
+      color: var(--lavender);
+    }
+
+    /* ---- Data-type table tags ---- */
+    .dtype {
+      display: inline-block;
+      padding: .18rem .55rem;
+      border-radius: 4px;
+      font-size: .75rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .dtype-str    { background: rgba(165,214,255,.12); color: #a5d6ff; }
+    .dtype-num    { background: rgba(121,192,255,.12); color: #79c0ff; }
+    .dtype-bool   { background: rgba(255,123,114,.12); color: #ff7b72; }
+    .dtype-obj    { background: rgba(210,168,255,.12); color: #d2a8ff; }
+    .dtype-arr    { background: rgba(52,211,153,.12);  color: var(--emerald); }
+    .dtype-undef  { background: rgba(148,163,184,.12); color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="ePortfolio home">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+        Full<span>Stack</span> ePortfolio
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html.html">HTML</a></li>
+        <li><a href="css.html">CSS</a></li>
+        <li><a href="bootstrap.html">Bootstrap</a></li>
+        <li><a href="javascript.html" class="active">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header" role="banner">
+    <div class="page-header-glow" aria-hidden="true"></div>
+    <div class="page-header-container">
+      <p class="page-tag"><i class="fa-brands fa-js" aria-hidden="true"></i> Topic 05</p>
+      <h1 class="page-title"><span class="highlight">JavaScript</span> — The Language of the Web</h1>
+      <p class="page-desc">
+        JavaScript transforms static HTML pages into dynamic, interactive experiences. From DOM manipulation to full back-end servers with Node.js, JS is everywhere.
+      </p>
+      <div style="margin-top:1rem;">
+        <span class="badge badge-green"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> DOM &amp; Events</span>
+        <span class="badge badge-sky" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Calculator</span>
+        <span class="badge badge-indigo" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> To-Do List</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 1 — What is JavaScript
+    ══════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="js-what">
+      <div class="container">
+        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
+          <div>
+            <p class="section-label"><i class="fa-solid fa-book" aria-hidden="true"></i> Explanation</p>
+            <h2 class="section-title" id="js-what">What is JavaScript?</h2>
+            <p class="section-body">
+              JavaScript (JS) is a lightweight, interpreted, <strong style="color:var(--emerald)">dynamically typed</strong> programming language. Originally created to add interactivity to web pages, it has grown into a versatile, multi-paradigm language used on both the client and server.
+            </p>
+            <p class="section-body" style="margin-top:1rem;">
+              In the browser, JS can read and modify the DOM in real-time, respond to user events, fetch data asynchronously, and animate elements — all without reloading the page. On the server, <strong style="color:var(--emerald)">Node.js</strong> lets the same language power APIs, databases, and cloud functions.
+            </p>
+            <div class="info-box" style="margin-top:1.5rem;">
+              <strong style="color:var(--lavender);">Real-world use:</strong> Google Maps updates your map as you drag — that's JavaScript fetching new tile data and rendering it without a page reload. Every interactive element on modern websites, from dropdown menus to live search, runs on JS.
+            </div>
+          </div>
+
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-filename">intro.js</span>
+            </div>
+            <pre><code><span class="tok-cmt">// JavaScript runs in the browser</span>
+<span class="tok-cmt">// AND on the server (Node.js)</span>
+
+<span class="tok-kw">const</span> greet = (<span class="tok-fn">name</span>) =&gt; {
+  <span class="tok-kw">return</span> <span class="tok-str">`Hello, ${name}!`</span>;
+};
+
+<span class="tok-cmt">// DOM manipulation</span>
+<span class="tok-kw">const</span> heading =
+  document.<span class="tok-fn">querySelector</span>(<span class="tok-str">'h1'</span>);
+
+heading.textContent =
+  <span class="tok-fn">greet</span>(<span class="tok-str">'World'</span>);
+
+<span class="tok-cmt">// Event listener</span>
+heading.<span class="tok-fn">addEventListener</span>(
+  <span class="tok-str">'click'</span>,
+  () =&gt; <span class="tok-fn">alert</span>(<span class="tok-str">'Clicked!'</span>)
+);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 2 — Variables & Data Types
+    ══════════════════════════════════════════════════ -->
+    <section class="section section-alt" aria-labelledby="js-vars">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-database" aria-hidden="true"></i> Fundamentals</p>
+        <h2 class="section-title" id="js-vars">Variables &amp; Data Types</h2>
+
+        <div class="grid-2" style="gap:2.5rem;margin-top:1.5rem;">
+          <!-- Variable declarations -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">Variable Declarations</h3>
+            <div class="code-window" style="margin-bottom:1.25rem;">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">variables.js</span>
+              </div>
+              <pre><code><span class="tok-cmt">// var — function-scoped (legacy)</span>
+<span class="tok-kw">var</span> legacy = <span class="tok-str">'avoid in modern JS'</span>;
+
+<span class="tok-cmt">// let — block-scoped, reassignable</span>
+<span class="tok-kw">let</span> counter = <span class="tok-num">0</span>;
+counter = <span class="tok-num">1</span>; <span class="tok-cmt">// ✓ allowed</span>
+
+<span class="tok-cmt">// const — block-scoped, read-only ref</span>
+<span class="tok-kw">const</span> PI = <span class="tok-num">3.14159</span>;
+<span class="tok-cmt">// PI = 3; → TypeError ✗</span>
+
+<span class="tok-cmt">// const with objects — reference fixed,</span>
+<span class="tok-cmt">// but properties can change</span>
+<span class="tok-kw">const</span> user = { name: <span class="tok-str">'Alice'</span> };
+user.name = <span class="tok-str">'Bob'</span>; <span class="tok-cmt">// ✓ allowed</span></code></pre>
+            </div>
+            <div class="info-box">
+              Modern JavaScript best practice: prefer <code style="font-family:var(--font-mono);color:var(--lavender);">const</code> by default, use <code style="font-family:var(--font-mono);color:var(--lavender);">let</code> only when reassignment is needed, and avoid <code style="font-family:var(--font-mono);color:var(--rose);">var</code>.
+            </div>
+          </div>
+
+          <!-- Data types table -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">Primitive Data Types</h3>
+            <table class="styled-table" aria-label="JavaScript data types">
+              <thead><tr><th>Type</th><th>Example</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="dtype dtype-str">String</span></td>
+                  <td><code style="font-family:var(--font-mono);color:#a5d6ff;">"Hello"</code></td>
+                  <td>Text; use template literals for interpolation</td>
+                </tr>
+                <tr>
+                  <td><span class="dtype dtype-num">Number</span></td>
+                  <td><code style="font-family:var(--font-mono);color:#79c0ff;">42 / 3.14</code></td>
+                  <td>Both integers and floats are Number</td>
+                </tr>
+                <tr>
+                  <td><span class="dtype dtype-bool">Boolean</span></td>
+                  <td><code style="font-family:var(--font-mono);color:#ff7b72;">true / false</code></td>
+                  <td>Result of comparisons and conditions</td>
+                </tr>
+                <tr>
+                  <td><span class="dtype dtype-obj">Object</span></td>
+                  <td><code style="font-family:var(--font-mono);color:#d2a8ff;">{ key: val }</code></td>
+                  <td>Key-value pairs; null is also Object (quirk)</td>
+                </tr>
+                <tr>
+                  <td><span class="dtype dtype-arr">Array</span></td>
+                  <td><code style="font-family:var(--font-mono);color:var(--emerald);">[1, 2, 3]</code></td>
+                  <td>Ordered list; technically an Object</td>
+                </tr>
+                <tr>
+                  <td><span class="dtype dtype-undef">undefined</span></td>
+                  <td><code style="font-family:var(--font-mono);color:var(--text-muted);">let x;</code></td>
+                  <td>Declared but not yet assigned</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 3 — Functions
+    ══════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="js-functions">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Functions</p>
+        <h2 class="section-title" id="js-functions">Functions</h2>
+        <p class="section-body" style="margin-bottom:1.5rem;">
+          Functions are reusable blocks of code. JavaScript supports multiple ways to define them — each with subtle differences in scope and the <code style="font-family:var(--font-mono);color:var(--lavender);">this</code> keyword.
+        </p>
+
+        <div class="grid-3">
+          <div class="card fade-in">
+            <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--indigo-lite);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:1px;">Declaration</p>
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              </div>
+              <pre style="font-size:.78rem;"><code><span class="tok-kw">function</span> <span class="tok-fn">add</span>(a, b) {
+  <span class="tok-kw">return</span> a + b;
+}
+
+<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>); <span class="tok-cmt">// 5</span>
+<span class="tok-cmt">// Hoisted to top of scope</span></code></pre>
+            </div>
+          </div>
+
+          <div class="card fade-in delay-1">
+            <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--sky);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:1px;">Expression</p>
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              </div>
+              <pre style="font-size:.78rem;"><code><span class="tok-kw">const</span> multiply =
+  <span class="tok-kw">function</span>(a, b) {
+    <span class="tok-kw">return</span> a * b;
+  };
+
+<span class="tok-fn">multiply</span>(<span class="tok-num">4</span>, <span class="tok-num">5</span>); <span class="tok-cmt">// 20</span>
+<span class="tok-cmt">// Not hoisted</span></code></pre>
+            </div>
+          </div>
+
+          <div class="card fade-in delay-2">
+            <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--emerald);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:1px;">Arrow Function</p>
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              </div>
+              <pre style="font-size:.78rem;"><code><span class="tok-kw">const</span> square =
+  (n) =&gt; n * n;
+
+<span class="tok-fn">square</span>(<span class="tok-num">6</span>); <span class="tok-cmt">// 36</span>
+
+<span class="tok-cmt">// Concise, no own `this`</span>
+<span class="tok-cmt">// Ideal for callbacks</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 4 — DOM Manipulation
+    ══════════════════════════════════════════════════ -->
+    <section class="section section-alt" aria-labelledby="js-dom">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> DOM</p>
+        <h2 class="section-title" id="js-dom">DOM Manipulation</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          The Document Object Model (DOM) is a tree-structured representation of the HTML page. JavaScript can select any element, change its content, style, or attributes — making pages dynamic without reloading.
+        </p>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;">
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              <span class="code-filename">dom.js</span>
+            </div>
+            <pre><code><span class="tok-cmt">// Select elements</span>
+<span class="tok-kw">const</span> el =
+  document.<span class="tok-fn">querySelector</span>(<span class="tok-str">'.card'</span>);
+
+<span class="tok-kw">const</span> all =
+  document.<span class="tok-fn">querySelectorAll</span>(<span class="tok-str">'li'</span>);
+
+<span class="tok-cmt">// Modify content</span>
+el.textContent = <span class="tok-str">'Updated!'</span>;
+el.innerHTML = <span class="tok-str">'&lt;strong&gt;Bold&lt;/strong&gt;'</span>;
+
+<span class="tok-cmt">// Change styles</span>
+el.style.color = <span class="tok-str">'#6366F1'</span>;
+el.classList.<span class="tok-fn">add</span>(<span class="tok-str">'highlight'</span>);
+el.classList.<span class="tok-fn">toggle</span>(<span class="tok-str">'active'</span>);
+
+<span class="tok-cmt">// Create &amp; append elements</span>
+<span class="tok-kw">const</span> newEl =
+  document.<span class="tok-fn">createElement</span>(<span class="tok-str">'p'</span>);
+newEl.textContent = <span class="tok-str">'New paragraph'</span>;
+document.body.<span class="tok-fn">appendChild</span>(newEl);</code></pre>
+          </div>
+
+          <!-- DOM live demo -->
+          <div>
+            <div class="demo-box">
+              <div class="demo-header">
+                <i class="fa-solid fa-play" aria-hidden="true" style="color:var(--emerald);"></i>
+                Live DOM Demo
+              </div>
+              <div class="demo-body">
+                <div id="dom-target" aria-live="polite">Click a button to manipulate this element</div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="document.getElementById('dom-target').textContent='Text content changed via JS!';"
+                    aria-label="Change text content">Change Text</button>
+                  <button class="btn btn-outline btn-sm"
+                    onclick="document.getElementById('dom-target').classList.toggle('highlighted');"
+                    aria-label="Toggle highlight class">Toggle Class</button>
+                  <button class="btn btn-outline btn-sm"
+                    onclick="document.getElementById('dom-target').style.fontSize='1.4rem';"
+                    aria-label="Increase font size">Resize Font</button>
+                  <button class="btn btn-outline btn-sm"
+                    onclick="const el=document.getElementById('dom-target');el.textContent='Click a button to manipulate this element';el.classList.remove('highlighted');el.style.fontSize='';"
+                    aria-label="Reset element">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 5 — Event Handling
+    ══════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="js-events">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Events</p>
+        <h2 class="section-title" id="js-events">Event Handling</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          Events are user or browser actions (click, keypress, scroll, resize) that JavaScript can listen for and respond to with <code style="font-family:var(--font-mono);color:var(--lavender);">addEventListener</code>.
+        </p>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;">
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              <span class="code-filename">events.js</span>
+            </div>
+            <pre><code><span class="tok-cmt">// Basic click event</span>
+<span class="tok-kw">const</span> btn =
+  document.<span class="tok-fn">querySelector</span>(<span class="tok-str">'#myBtn'</span>);
+
+btn.<span class="tok-fn">addEventListener</span>(
+  <span class="tok-str">'click'</span>,
+  (event) =&gt; {
+    console.<span class="tok-fn">log</span>(<span class="tok-str">'Clicked!'</span>, event);
+  }
+);
+
+<span class="tok-cmt">// Common event types</span>
+<span class="tok-cmt">// 'click'      mouse button press</span>
+<span class="tok-cmt">// 'mouseover'  cursor enters element</span>
+<span class="tok-cmt">// 'keydown'    key pressed</span>
+<span class="tok-cmt">// 'submit'     form submitted</span>
+<span class="tok-cmt">// 'input'      input value changed</span>
+<span class="tok-cmt">// 'scroll'     page scrolled</span>
+<span class="tok-cmt">// 'resize'     window resized</span></code></pre>
+          </div>
+
+          <!-- Event counter demo -->
+          <div>
+            <div id="event-counter-box" class="demo-box">
+              <div class="demo-header">
+                <i class="fa-solid fa-bolt" aria-hidden="true" style="color:var(--amber);"></i>
+                Event Counter Demo
+              </div>
+              <div class="demo-body" style="text-align:center;">
+                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.5rem;">Click events fired:</p>
+                <span id="event-count" aria-live="polite" aria-atomic="true">0</span>
+                <p style="font-size:.78rem;color:var(--text-muted);margin-top:.5rem;">on the button below</p>
+                <button
+                  class="btn btn-primary"
+                  style="margin-top:1rem;width:100%;"
+                  onclick="const el=document.getElementById('event-count');el.textContent=parseInt(el.textContent)+1;"
+                  aria-label="Increment event counter">
+                  <i class="fa-solid fa-bolt" aria-hidden="true"></i> Fire Event!
+                </button>
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top:.5rem;width:100%;"
+                  onclick="document.getElementById('event-count').textContent='0';"
+                  aria-label="Reset counter">
+                  Reset Counter
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 6 — Interactive Calculator
+    ══════════════════════════════════════════════════ -->
+    <section class="section section-alt" aria-labelledby="js-calc">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Mini Project 1</p>
+        <h2 class="section-title" id="js-calc">Interactive Calculator</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          A fully functional calculator built with vanilla JavaScript. It demonstrates variables, functions, DOM manipulation, event handling, and keyboard support — all core JS concepts working together.
+        </p>
+
+        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
+          <!-- Calculator widget -->
+          <div style="display:flex;justify-content:center;">
+            <div id="calculator" class="card" style="padding:1.5rem;width:100%;max-width:300px;">
+              <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem;">
+                <i class="fa-solid fa-calculator" aria-hidden="true"></i> JavaScript Calculator
+              </p>
+              <p id="calc-expression" class="calc-expression" aria-live="polite" aria-label="Calculation expression"></p>
+              <div id="calc-display" class="calc-display" role="status" aria-label="Calculator display" aria-live="polite">0</div>
+
+              <div class="calc-grid" role="group" aria-label="Calculator buttons">
+                <!-- Row 1 -->
+                <button class="calc-btn cl" data-val="C"  aria-label="Clear">C</button>
+                <button class="calc-btn op" data-val="±"  aria-label="Toggle sign">±</button>
+                <button class="calc-btn op" data-val="%"  aria-label="Percent">%</button>
+                <button class="calc-btn op" data-val="÷"  aria-label="Divide">÷</button>
+                <!-- Row 2 -->
+                <button class="calc-btn"    data-val="7"  aria-label="Seven">7</button>
+                <button class="calc-btn"    data-val="8"  aria-label="Eight">8</button>
+                <button class="calc-btn"    data-val="9"  aria-label="Nine">9</button>
+                <button class="calc-btn op" data-val="×"  aria-label="Multiply">×</button>
+                <!-- Row 3 -->
+                <button class="calc-btn"    data-val="4"  aria-label="Four">4</button>
+                <button class="calc-btn"    data-val="5"  aria-label="Five">5</button>
+                <button class="calc-btn"    data-val="6"  aria-label="Six">6</button>
+                <button class="calc-btn op" data-val="-"  aria-label="Subtract">−</button>
+                <!-- Row 4 -->
+                <button class="calc-btn"    data-val="1"  aria-label="One">1</button>
+                <button class="calc-btn"    data-val="2"  aria-label="Two">2</button>
+                <button class="calc-btn"    data-val="3"  aria-label="Three">3</button>
+                <button class="calc-btn op" data-val="+"  aria-label="Add">+</button>
+                <!-- Row 5 -->
+                <button class="calc-btn"    data-val="0"  aria-label="Zero" style="grid-column:1/3;">0</button>
+                <button class="calc-btn"    data-val="."  aria-label="Decimal point">.</button>
+                <button class="calc-btn eq" data-val="="  aria-label="Equals">=</button>
+              </div>
+              <p style="font-size:.7rem;color:var(--text-muted);margin-top:.75rem;font-family:var(--font-mono);">
+                Tip: keyboard input supported
+              </p>
+            </div>
+          </div>
+
+          <!-- How it's built -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">How It's Built</h3>
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <p class="step-content"><strong>State variables</strong> — <code style="font-family:var(--font-mono);">current</code> holds the display value; <code style="font-family:var(--font-mono);">expr</code> accumulates the full expression.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <p class="step-content"><strong>Button events</strong> — each button calls <code style="font-family:var(--font-mono);">calcInput(val)</code> via a <code style="font-family:var(--font-mono);">click</code> listener.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <p class="step-content"><strong>Evaluation</strong> — when <code style="font-family:var(--font-mono);">=</code> is pressed, the expression is evaluated safely using <code style="font-family:var(--font-mono);">Function()</code>.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">4</span>
+                <p class="step-content"><strong>DOM update</strong> — <code style="font-family:var(--font-mono);">updateDisplay()</code> sets <code style="font-family:var(--font-mono);">textContent</code> on the display element.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">5</span>
+                <p class="step-content"><strong>Keyboard support</strong> — a <code style="font-family:var(--font-mono);">keydown</code> listener on <code style="font-family:var(--font-mono);">document</code> maps keys to calculator values.</p>
+              </div>
+            </div>
+
+            <div class="code-window" style="margin-top:1.5rem;">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">calculator.js (snippet)</span>
+              </div>
+              <pre style="font-size:.8rem;"><code><span class="tok-kw">function</span> <span class="tok-fn">calcInput</span>(val) {
+  <span class="tok-kw">if</span> (val === <span class="tok-str">'='</span>) {
+    <span class="tok-kw">const</span> result = <span class="tok-fn">Function</span>(
+      <span class="tok-str">`return (${expr+current})`</span>
+    )();
+    current = <span class="tok-fn">String</span>(result);
+    <span class="tok-fn">updateDisplay</span>();
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 7 — Theme Switcher
+    ══════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="js-theme">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-palette" aria-hidden="true"></i> Mini Project 2</p>
+        <h2 class="section-title" id="js-theme">Theme Switcher</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          This demo shows how JavaScript can toggle CSS properties in real-time — a core technique used in dark-mode toggles, brand theming, and personalised UI settings.
+        </p>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;">
+          <!-- Theme demo box -->
+          <div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;" role="group" aria-label="Theme selection buttons">
+              <button class="theme-btn active" data-theme="dark"  aria-pressed="true">🌙 Dark</button>
+              <button class="theme-btn"        data-theme="light" aria-pressed="false">☀️ Light</button>
+              <button class="theme-btn"        data-theme="ocean" aria-pressed="false">🌊 Ocean</button>
+            </div>
+
+            <div id="theme-demo-box" class="theme-demo-box card" style="padding:2rem;" aria-live="polite">
+              <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Theme Preview</h3>
+              <p id="theme-label" style="font-size:.9rem;opacity:.75;margin-bottom:1rem;">Dark Mode Applied!</p>
+              <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+                <button style="padding:.5rem 1.1rem;border-radius:6px;border:none;background:#6366F1;color:#fff;font-size:.82rem;font-weight:600;cursor:pointer;">Primary</button>
+                <button style="padding:.5rem 1.1rem;border-radius:6px;background:transparent;border:1px solid currentColor;font-size:.82rem;font-weight:600;cursor:pointer;opacity:.7;">Outline</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              <span class="code-filename">theme.js</span>
+            </div>
+            <pre><code><span class="tok-kw">const</span> themes = {
+  dark:  {
+    bg: <span class="tok-str">'#1E293B'</span>,
+    color: <span class="tok-str">'#F1F5F9'</span>
+  },
+  light: {
+    bg: <span class="tok-str">'#F8FAFC'</span>,
+    color: <span class="tok-str">'#0F172A'</span>
+  },
+  ocean: {
+    bg: <span class="tok-str">'#0C2340'</span>,
+    color: <span class="tok-str">'#E0F0FF'</span>
+  }
+};
+
+btn.<span class="tok-fn">addEventListener</span>(<span class="tok-str">'click'</span>, () =&gt; {
+  <span class="tok-kw">const</span> t = themes[btn.dataset.theme];
+  box.style.background = t.bg;
+  box.style.color      = t.color;
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 8 — To-Do List
+    ══════════════════════════════════════════════════ -->
+    <section class="section section-alt" aria-labelledby="js-todo">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Mini Project 3</p>
+        <h2 class="section-title" id="js-todo">To-Do List</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          A dynamic to-do list that demonstrates array manipulation, rendering patterns, event delegation, and real-time DOM updates — the building blocks of every modern front-end framework.
+        </p>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;">
+          <!-- To-do widget -->
+          <div class="card" style="padding:1.5rem;">
+            <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i> My Learning Tasks
+            </p>
+
+            <div class="todo-input-row">
+              <input
+                id="todo-input"
+                type="text"
+                class="demo-input"
+                placeholder="Add a new task…"
+                aria-label="New task input"
+                maxlength="80"
+              />
+              <button id="todo-add" class="btn btn-primary btn-sm" aria-label="Add task">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <ul id="todo-list" class="todo-list" role="list" aria-label="Task list" aria-live="polite"></ul>
+
+            <p style="font-size:.75rem;color:var(--text-muted);margin-top:1rem;font-family:var(--font-mono);">
+              Press Enter or click + to add. Click ✕ to remove.
+            </p>
+          </div>
+
+          <!-- Explanation -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">Under the Hood</h3>
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <p class="step-content"><strong>State array</strong> — <code style="font-family:var(--font-mono);">items[]</code> is the source of truth. The UI always reflects this array.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <p class="step-content"><strong>render() function</strong> — clears the list and rebuilds DOM nodes from the array on every change.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <p class="step-content"><strong>Add task</strong> — pushes a new object <code style="font-family:var(--font-mono);">{"{"}id, text, done{"}"}</code> to the array, then calls <code style="font-family:var(--font-mono);">render()</code>.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">4</span>
+                <p class="step-content"><strong>Toggle done</strong> — flips the <code style="font-family:var(--font-mono);">done</code> property and re-renders.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">5</span>
+                <p class="step-content"><strong>Delete task</strong> — uses <code style="font-family:var(--font-mono);">Array.filter()</code> to remove the item by id, then re-renders.</p>
+              </div>
+            </div>
+
+            <div class="code-window" style="margin-top:1.5rem;">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">todo.js (snippet)</span>
+              </div>
+              <pre style="font-size:.8rem;"><code><span class="tok-kw">function</span> <span class="tok-fn">addItem</span>() {
+  <span class="tok-kw">const</span> text = input.value.<span class="tok-fn">trim</span>();
+  <span class="tok-kw">if</span> (!text) <span class="tok-kw">return</span>;
+  items.<span class="tok-fn">push</span>({
+    id:   <span class="tok-fn">Date</span>.<span class="tok-fn">now</span>(),
+    text,
+    done: <span class="tok-kw">false</span>
+  });
+  input.value = <span class="tok-str">''</span>;
+  <span class="tok-fn">render</span>();
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Section 9 — Reflection
+    ══════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="js-reflect">
+      <div class="container" style="max-width:800px;">
+        <div class="reflection">
+          <h2 class="reflection-title" id="js-reflect">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            Reflection
+          </h2>
+          <p>
+            JavaScript is where the web truly comes alive. Learning it felt like acquiring a superpower — suddenly HTML and CSS were no longer static canvases but interactive interfaces capable of responding to the user in real-time. Building the calculator and to-do list in this portfolio was particularly instructive because each project required combining multiple concepts simultaneously: state management, event handling, DOM updates, and edge-case logic.
+          </p>
+          <p style="margin-top:1rem;">
+            In the Full Stack picture, JavaScript's dual role is remarkable. The same language used to build this portfolio's interactive elements runs on Node.js servers to handle API requests, query databases, and stream data. Frameworks like React and Next.js extend this further — letting JavaScript render entire applications server-side before delivering them to the browser. Understanding core JS is not just a front-end skill; it is the gateway to understanding the entire modern web stack.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         Page Navigation
+    ══════════════════════════════════════════════════ -->
+    <div class="container">
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="bootstrap.html" class="page-nav-btn">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span class="nav-label"><span class="nav-hint">Previous</span>Bootstrap</span>
+        </a>
+        <a href="index.html" class="page-nav-btn">
+          <span class="nav-label" style="text-align:right;"><span class="nav-hint">Back to</span>Home</span>
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-code" aria-hidden="true"></i> Full Stack ePortfolio</p>
+        <p class="footer-meta">Student Name Placeholder &nbsp;·&nbsp; Student ID: XXXXXXX</p>
+        <p class="footer-meta">Course: Full Stack Development &nbsp;·&nbsp; Academic Year 2024/25</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

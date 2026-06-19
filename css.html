@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       ePortfolio — css.html
+       Topic 03: CSS
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS | ePortfolio</title>
+  <meta name="description" content="Explore CSS — selectors, box model, Flexbox, Grid, animations, and interactive visual demonstrations." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Page-specific animation demo */
+    #anim-box {
+      width: 80px; height: 80px;
+      background: var(--indigo);
+      border-radius: var(--radius-sm);
+      margin: 1rem auto;
+      transition: none;
+    }
+    #anim-box.running {
+      animation: spin-bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes spin-bounce {
+      0%   { transform: translateX(0)   rotate(0deg)   scale(1); }
+      25%  { transform: translateX(80px) rotate(90deg)  scale(.85); }
+      50%  { transform: translateX(80px) rotate(180deg) scale(1); }
+      75%  { transform: translateX(0)   rotate(270deg) scale(.85); }
+      100% { transform: translateX(0)   rotate(360deg) scale(1); }
+    }
+
+    /* Selector highlight demo */
+    .sel-demo p   { color: var(--text-secondary); margin-bottom: .35rem; font-size: .88rem; }
+    .sel-demo .highlight-el { color: var(--emerald); font-weight: 600; }
+    .sel-demo #special       { color: var(--amber); font-weight: 600; }
+    .sel-demo p:hover        { color: var(--lavender); cursor: default; }
+
+    /* Flex live container */
+    #flex-live {
+      display: flex;
+      gap: .5rem;
+      background: rgba(56,189,248,.06);
+      border: 1px dashed rgba(56,189,248,.3);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .flex-dir-btn { font-size: .8rem; padding: .4rem .9rem; }
+    .flex-dir-btn.active { background: var(--indigo); border-color: var(--indigo); color:#fff; }
+
+    /* Before/After button text */
+    .ba-plain-btn {
+      background: none; color: inherit; border: none;
+      display: block; text-align: left; padding: 0;
+      font-size: .85rem; font-family: var(--font-main);
+      line-height: 1.4; cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="ePortfolio home">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+        Full<span>Stack</span> ePortfolio
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html.html">HTML</a></li>
+        <li><a href="css.html" class="active">CSS</a></li>
+        <li><a href="bootstrap.html">Bootstrap</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header" role="banner">
+    <div class="page-header-glow" aria-hidden="true"></div>
+    <div class="page-header-container">
+      <p class="page-tag"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> Topic 03</p>
+      <h1 class="page-title"><span class="highlight">CSS</span> — Cascading Style Sheets</h1>
+      <p class="page-desc">
+        CSS transforms raw HTML structure into visually compelling, responsive layouts. From colour and typography to complex grid systems and animations.
+      </p>
+      <div style="margin-top:1rem;">
+        <span class="badge badge-rose"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Box Model</span>
+        <span class="badge badge-sky" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Flexbox &amp; Grid</span>
+        <span class="badge badge-green" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Animations</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: What is CSS -->
+    <section class="section" aria-labelledby="css-what">
+      <div class="container">
+        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
+          <div>
+            <p class="section-label"><i class="fa-solid fa-book" aria-hidden="true"></i> Explanation</p>
+            <h2 class="section-title" id="css-what">What is CSS?</h2>
+            <p class="section-body">
+              CSS (Cascading Style Sheets) is the language used to describe the <strong style="color:var(--rose)">visual presentation</strong> of HTML documents. It controls colours, fonts, spacing, layout, and animations — separating design from content.
+            </p>
+            <p class="section-body" style="margin-top:1rem;">
+              CSS works through a <em>cascade</em>: styles are applied in a defined priority order (browser defaults → external → internal → inline), allowing for powerful, composable styling systems.
+            </p>
+            <div class="info-box" style="margin-top:1.5rem;">
+              <strong style="color:var(--lavender);">Real-world use:</strong> Every piece of visual design on the web — the spacing on a Netflix card, the hover animation on a GitHub button, the responsive grid of a news website — is CSS at work.
+            </div>
+          </div>
+
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-filename">style.css</span>
+            </div>
+            <pre><code><span class="tok-cmt">/* Custom properties (variables) */</span>
+<span class="tok-fn">:root</span> {
+  <span class="tok-attr">--primary</span>: <span class="tok-val">#6366F1</span>;
+  <span class="tok-attr">--text</span>:    <span class="tok-val">#F1F5F9</span>;
+}
+
+<span class="tok-cmt">/* Selecting &amp; styling an element */</span>
+<span class="tok-fn">.card</span> {
+  <span class="tok-attr">background</span>: <span class="tok-val">var(--primary)</span>;
+  <span class="tok-attr">border-radius</span>: <span class="tok-val">12px</span>;
+  <span class="tok-attr">padding</span>: <span class="tok-val">1.5rem</span>;
+  <span class="tok-attr">transition</span>: <span class="tok-val">transform 0.3s ease</span>;
+}
+
+<span class="tok-fn">.card:hover</span> {
+  <span class="tok-attr">transform</span>: <span class="tok-val">translateY(-4px)</span>;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Selectors -->
+    <section class="section section-alt" aria-labelledby="css-selectors">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Selectors</p>
+        <h2 class="section-title" id="css-selectors">CSS Selectors</h2>
+
+        <div class="grid-2" style="gap:2.5rem;margin-top:1.5rem;">
+          <div>
+            <table class="styled-table" aria-label="CSS selector types">
+              <thead><tr><th>Selector</th><th>Example</th><th>Targets</th></tr></thead>
+              <tbody>
+                <tr><td>Element</td><td><code style="font-family:var(--font-mono);color:var(--sky);">p { }</code></td><td>All &lt;p&gt; elements</td></tr>
+                <tr><td>Class</td><td><code style="font-family:var(--font-mono);color:var(--lavender);">.card { }</code></td><td>Elements with class="card"</td></tr>
+                <tr><td>ID</td><td><code style="font-family:var(--font-mono);color:var(--amber);">#hero { }</code></td><td>Element with id="hero"</td></tr>
+                <tr><td>Pseudo-class</td><td><code style="font-family:var(--font-mono);color:var(--emerald);">a:hover { }</code></td><td>On mouse hover</td></tr>
+                <tr><td>Pseudo-element</td><td><code style="font-family:var(--font-mono);color:var(--rose);">p::first-line</code></td><td>First line of &lt;p&gt;</td></tr>
+                <tr><td>Combinator</td><td><code style="font-family:var(--font-mono);color:var(--sky);">div &gt; p</code></td><td>Direct child &lt;p&gt; of div</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Selector interactive demo -->
+          <div>
+            <div class="demo-box">
+              <div class="demo-header">
+                <i class="fa-solid fa-cursor" aria-hidden="true"></i>
+                Selector Demo — Hover over paragraphs
+              </div>
+              <div class="demo-body sel-demo">
+                <p>This is a <strong>plain</strong> paragraph — styled via <code style="font-family:var(--font-mono);color:var(--text-muted);">p { }</code></p>
+                <p class="highlight-el">This has class <code style="font-family:var(--font-mono);">"highlight-el"</code> — styled via <code style="font-family:var(--font-mono);">.highlight-el</code></p>
+                <p id="special">This has id <code style="font-family:var(--font-mono);">"special"</code> — styled via <code style="font-family:var(--font-mono);">#special</code></p>
+                <p style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;">↑ Hover any line to see <code style="font-family:var(--font-mono);">:hover</code> selector</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Box Model -->
+    <section class="section" aria-labelledby="css-boxmodel">
+      <div class="container">
+        <p class="section-label"><i class="fa-regular fa-square" aria-hidden="true"></i> Box Model</p>
+        <h2 class="section-title" id="css-boxmodel">The CSS Box Model</h2>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:center;margin-top:1.5rem;">
+          <!-- Visual -->
+          <div class="fade-in" role="figure" aria-label="CSS box model diagram">
+            <div style="background:rgba(252,211,77,.06);border:2px dashed rgba(252,211,77,.3);padding:1.5rem;border-radius:var(--radius-sm);text-align:center;">
+              <p style="font-size:.72rem;font-family:var(--font-mono);color:var(--amber);margin-bottom:.5rem;">MARGIN</p>
+              <div style="background:rgba(56,189,248,.08);border:2px dashed rgba(56,189,248,.3);padding:1.2rem;border-radius:4px;">
+                <p style="font-size:.72rem;font-family:var(--font-mono);color:var(--sky);margin-bottom:.5rem;">BORDER</p>
+                <div style="background:rgba(52,211,153,.08);border:2px dashed rgba(52,211,153,.3);padding:1rem;border-radius:4px;">
+                  <p style="font-size:.72rem;font-family:var(--font-mono);color:var(--emerald);margin-bottom:.5rem;">PADDING</p>
+                  <div style="background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);padding:.75rem;border-radius:4px;">
+                    <p style="font-size:.8rem;font-family:var(--font-mono);color:var(--lavender);">CONTENT</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(99,102,241,.15);border-color:rgba(99,102,241,.4);color:var(--lavender);">C</span>
+                <p class="step-content"><strong>Content</strong> — The actual text, image, or child elements. Sized by <code style="font-family:var(--font-mono);">width</code> and <code style="font-family:var(--font-mono);">height</code>.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:var(--emerald);">P</span>
+                <p class="step-content"><strong>Padding</strong> — Space between content and the border. Adds to the element's visual size.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.3);color:var(--sky);">B</span>
+                <p class="step-content"><strong>Border</strong> — Visible line around the element. Can be styled by width, style, and colour.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background:rgba(252,211,77,.08);border-color:rgba(252,211,77,.3);color:var(--amber);">M</span>
+                <p class="step-content"><strong>Margin</strong> — Transparent space outside the border. Creates space between elements.</p>
+              </div>
+            </div>
+            <div class="info-box" style="margin-top:1rem;">
+              Use <code style="font-family:var(--font-mono);color:var(--lavender);">box-sizing: border-box</code> to include padding and border in the element's total width — this is now standard practice.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Flexbox -->
+    <section class="section section-alt" aria-labelledby="css-flex">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Layout</p>
+        <h2 class="section-title" id="css-flex">Flexbox Layout</h2>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;margin-top:1.5rem;">
+          <div>
+            <p class="section-body" style="margin-bottom:1.5rem;">
+              Flexbox is a one-dimensional layout system for arranging items in a row or column. It excels at distributing space and aligning items dynamically.
+            </p>
+
+            <div class="code-window" style="margin-bottom:1.25rem;">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">flexbox.css</span>
+              </div>
+              <pre><code><span class="tok-fn">.container</span> {
+  <span class="tok-attr">display</span>: <span class="tok-val">flex</span>;
+  <span class="tok-attr">flex-direction</span>: <span class="tok-val">row</span>;
+  <span class="tok-attr">justify-content</span>: <span class="tok-val">space-between</span>;
+  <span class="tok-attr">align-items</span>: <span class="tok-val">center</span>;
+  <span class="tok-attr">gap</span>: <span class="tok-val">1rem</span>;
+}</code></pre>
+            </div>
+
+            <!-- Direction toggle buttons -->
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;" role="group" aria-label="Flex direction controls">
+              <button class="btn btn-outline flex-dir-btn active" data-dir="row">row</button>
+              <button class="btn btn-outline flex-dir-btn" data-dir="row-reverse">row-reverse</button>
+              <button class="btn btn-outline flex-dir-btn" data-dir="column">column</button>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:.8rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:.5rem;">Live flex-direction demo</p>
+            <div id="flex-live" aria-label="Flexbox direction demo">
+              <div class="flex-item">Item A</div>
+              <div class="flex-item">Item B</div>
+              <div class="flex-item">Item C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Grid -->
+    <section class="section" aria-labelledby="css-grid">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Grid</p>
+        <h2 class="section-title" id="css-grid">CSS Grid Layout</h2>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;margin-top:1.5rem;">
+          <div>
+            <p class="section-body" style="margin-bottom:1.5rem;">
+              CSS Grid is a two-dimensional layout system that defines rows <em>and</em> columns simultaneously. It is ideal for overall page layouts and complex component arrangements.
+            </p>
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">grid.css</span>
+              </div>
+              <pre><code><span class="tok-fn">.layout</span> {
+  <span class="tok-attr">display</span>: <span class="tok-val">grid</span>;
+  <span class="tok-attr">grid-template-columns</span>:
+    <span class="tok-val">repeat(3, 1fr)</span>;
+  <span class="tok-attr">grid-template-rows</span>:
+    <span class="tok-val">auto 1fr auto</span>;
+  <span class="tok-attr">gap</span>: <span class="tok-val">1.5rem</span>;
+}</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:.8rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:.75rem;">
+              grid-template-columns: repeat(3, 1fr)
+            </p>
+            <div class="grid-demo" role="figure" aria-label="CSS grid demo">
+              <div class="grid-cell">1/1</div>
+              <div class="grid-cell">1/2</div>
+              <div class="grid-cell">1/3</div>
+              <div class="grid-cell" style="grid-column:1/3;">2/1 — span 2</div>
+              <div class="grid-cell">2/3</div>
+              <div class="grid-cell">3/1</div>
+              <div class="grid-cell">3/2</div>
+              <div class="grid-cell">3/3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Animations + Before/After -->
+    <section class="section section-alt" aria-labelledby="css-anim">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Animations</p>
+        <h2 class="section-title" id="css-anim">Animations &amp; Transitions</h2>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;margin-top:1.5rem;">
+          <div>
+            <div class="demo-box">
+              <div class="demo-header"><i class="fa-solid fa-play" aria-hidden="true"></i> Animation Demo</div>
+              <div class="demo-body" style="text-align:center;">
+                <div id="anim-box" role="img" aria-label="Animated box" style="margin:1.5rem auto;"></div>
+                <button id="anim-toggle" class="btn btn-outline btn-sm" aria-label="Play or pause animation">
+                  Play Animation
+                </button>
+              </div>
+            </div>
+
+            <div class="code-window" style="margin-top:1rem;">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">animation.css</span>
+              </div>
+              <pre><code><span class="tok-fn">@keyframes</span> spin-bounce {
+  <span class="tok-fn">0%</span>  { <span class="tok-attr">transform</span>: <span class="tok-val">translateX(0)</span>; }
+  <span class="tok-fn">50%</span> { <span class="tok-attr">transform</span>: <span class="tok-val">translateX(80px)</span>; }
+  <span class="tok-fn">100%</span>{ <span class="tok-attr">transform</span>: <span class="tok-val">translateX(0)</span>; }
+}
+<span class="tok-fn">.box</span> {
+  <span class="tok-attr">animation</span>: <span class="tok-val">spin-bounce 1.4s
+    ease-in-out infinite</span>;
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Before / After -->
+          <div>
+            <p class="section-label" style="margin-bottom:1rem;"><i class="fa-solid fa-left-right" aria-hidden="true"></i> Before &amp; After Styling</p>
+            <div class="before-after">
+              <div class="before-side">
+                <p class="ba-label"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Without CSS</p>
+                <!-- Deliberately unstyled look -->
+                <div style="font-family:serif;color:#aaa;font-size:.85rem;line-height:1.6;">
+                  <p style="margin-bottom:.3rem;font-weight:bold;">Heading</p>
+                  <p>Plain paragraph text with no spacing, black font on white background, default browser styles only.</p>
+                  <a href="#" style="color:#00f;">Unstyled link</a>
+                </div>
+              </div>
+              <div class="after-side">
+                <p class="ba-label"><i class="fa-solid fa-check" aria-hidden="true"></i> With CSS</p>
+                <!-- Styled example matching portfolio design -->
+                <div style="font-size:.85rem;line-height:1.7;">
+                  <p style="font-weight:700;font-size:1rem;margin-bottom:.4rem;color:var(--text-primary);">Heading</p>
+                  <p style="color:var(--text-secondary);">Paragraph with custom font, colour, line-height, and spacing creating a clean, readable hierarchy.</p>
+                  <a href="#" style="color:var(--indigo-lite);font-weight:600;text-decoration:none;">Styled link →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="section" aria-labelledby="css-reflect">
+      <div class="container" style="max-width:800px;">
+        <div class="reflection">
+          <h2 class="reflection-title" id="css-reflect">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            Reflection
+          </h2>
+          <p>
+            CSS initially appeared to be a simple set of visual rules, but studying it in depth revealed a sophisticated system with its own cascade logic, inheritance model, specificity conflicts, and powerful layout algorithms. Flexbox and Grid in particular represent a major step-change in how layout is reasoned about — moving from float-based hacks to intentional, declarative systems.
+          </p>
+          <p style="margin-top:1rem;">
+            In a Full Stack context, CSS is the front-end's personality layer. A well-engineered CSS architecture using custom properties and a consistent scale system makes it straightforward for any team member to extend the UI without introducing inconsistencies — a critical factor in production-grade applications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Navigation -->
+    <div class="container">
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="html.html" class="page-nav-btn">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span class="nav-label"><span class="nav-hint">Previous</span>HTML</span>
+        </a>
+        <a href="bootstrap.html" class="page-nav-btn">
+          <span class="nav-label" style="text-align:right;"><span class="nav-hint">Next</span>Bootstrap</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-code" aria-hidden="true"></i> Full Stack ePortfolio</p>
+        <p class="footer-meta">Student Name Placeholder &nbsp;·&nbsp; Student ID: XXXXXXX</p>
+        <p class="footer-meta">Course: Full Stack Development &nbsp;·&nbsp; Academic Year 2024/25</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

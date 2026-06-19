@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       ePortfolio — html.html
+       Topic 02: HTML
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML | ePortfolio</title>
+  <meta name="description" content="Learn HTML — document structure, semantic elements, forms, tables, and interactive demonstrations." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Inline styles specific to this page */
+    .html-tag  { color: var(--sky);        font-family: var(--font-mono); }
+    .html-attr { color: var(--indigo-lite); font-family: var(--font-mono); }
+    .html-val  { color: var(--rose);       font-family: var(--font-mono); }
+
+    /* Semantic visual */
+    .sem-layout {
+      border: 2px dashed rgba(99,102,241,.3);
+      border-radius: var(--radius-sm);
+      padding: .75rem;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+    }
+    .sem-el {
+      border: 1px solid;
+      border-radius: 3px;
+      padding: .35rem .6rem;
+      margin: .3rem 0;
+      color: var(--text-secondary);
+    }
+    .sem-el.header  { border-color:rgba(56,189,248,.5); background:rgba(56,189,248,.07); color:var(--sky); }
+    .sem-el.nav     { border-color:rgba(99,102,241,.5); background:rgba(99,102,241,.07); color:var(--lavender); }
+    .sem-el.main    { border-color:rgba(52,211,153,.5); background:rgba(52,211,153,.07); color:var(--emerald); }
+    .sem-el.aside   { border-color:rgba(252,211,77,.4); background:rgba(252,211,77,.06); color:var(--amber); }
+    .sem-el.footer  { border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.06);color:var(--rose); }
+    .sem-row        { display:flex;gap:.4rem; }
+    .sem-row .sem-el{ flex:1; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="ePortfolio home">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+        Full<span>Stack</span> ePortfolio
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html.html" class="active">HTML</a></li>
+        <li><a href="css.html">CSS</a></li>
+        <li><a href="bootstrap.html">Bootstrap</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header" role="banner">
+    <div class="page-header-glow" aria-hidden="true"></div>
+    <div class="page-header-container">
+      <p class="page-tag"><i class="fa-brands fa-html5" aria-hidden="true"></i> Topic 02</p>
+      <h1 class="page-title"><span class="highlight">HTML</span> — HyperText Markup Language</h1>
+      <p class="page-desc">
+        The backbone of every web page — HTML provides the semantic structure that browsers and assistive technologies use to understand and present content.
+      </p>
+      <div style="margin-top:1rem;">
+        <span class="badge badge-sky"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Semantics</span>
+        <span class="badge badge-indigo" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Forms</span>
+        <span class="badge badge-green" style="margin-left:.5rem;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Live Demo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- Section 1: What is HTML -->
+    <section class="section" aria-labelledby="html-what">
+      <div class="container">
+        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
+          <div>
+            <p class="section-label"><i class="fa-solid fa-book" aria-hidden="true"></i> Explanation</p>
+            <h2 class="section-title" id="html-what">What is HTML?</h2>
+            <p class="section-body">
+              HTML (HyperText Markup Language) is the standard markup language used to create the structure and content of web pages. It uses a system of <strong style="color:var(--sky)">tags</strong> to define elements such as headings, paragraphs, links, images, and forms.
+            </p>
+            <p class="section-body" style="margin-top:1rem;">
+              HTML is not a programming language — it is a <em>markup</em> language, meaning it annotates content to describe its role and structure, rather than defining computational logic.
+            </p>
+            <div class="info-box" style="margin-top:1.5rem;">
+              <strong style="color:var(--lavender);">Real-world use:</strong> Every website you visit is built on HTML. From a simple blog post to a complex web application like Google Docs, HTML defines what content exists on the page and gives it meaning.
+            </div>
+          </div>
+
+          <div class="code-window fade-in">
+            <div class="code-window-bar">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-filename">index.html</span>
+            </div>
+            <pre><code><span class="tok-cmt">&lt;!DOCTYPE html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang=</span><span class="tok-val">"en"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;head&gt;</span>
+    <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset=</span><span class="tok-val">"UTF-8"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;title&gt;</span><span class="tok-str">My Page</span><span class="tok-tag">&lt;/title&gt;</span>
+  <span class="tok-tag">&lt;/head&gt;</span>
+  <span class="tok-tag">&lt;body&gt;</span>
+    <span class="tok-tag">&lt;h1&gt;</span><span class="tok-str">Hello, World!</span><span class="tok-tag">&lt;/h1&gt;</span>
+    <span class="tok-tag">&lt;p&gt;</span><span class="tok-str">Welcome to my page.</span><span class="tok-tag">&lt;/p&gt;</span>
+    <span class="tok-tag">&lt;a</span> <span class="tok-attr">href=</span><span class="tok-val">"about.html"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-str">About Me</span>
+    <span class="tok-tag">&lt;/a&gt;</span>
+  <span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Document Structure -->
+    <section class="section section-alt" aria-labelledby="html-structure">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Document Structure</p>
+        <h2 class="section-title" id="html-structure">HTML Document Structure</h2>
+
+        <div class="grid-2" style="gap:2rem;margin-top:1.5rem;">
+          <div>
+            <p class="section-body" style="margin-bottom:1.5rem;">
+              Every HTML document follows a standard skeleton. The <code class="html-tag">&lt;!DOCTYPE html&gt;</code> declaration tells the browser which version of HTML is being used. The <code class="html-tag">&lt;html&gt;</code> element is the root, containing a <code class="html-tag">&lt;head&gt;</code> (metadata) and <code class="html-tag">&lt;body&gt;</code> (visible content).
+            </p>
+
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <p class="step-content"><code class="html-tag">&lt;!DOCTYPE html&gt;</code> — Declares the document as HTML5</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <p class="step-content"><code class="html-tag">&lt;html lang="en"&gt;</code> — Root element; <code>lang</code> aids screen readers</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <p class="step-content"><code class="html-tag">&lt;head&gt;</code> — Contains metadata: title, charset, links to CSS</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">4</span>
+                <p class="step-content"><code class="html-tag">&lt;body&gt;</code> — All visible page content goes here</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Semantic layout visual -->
+          <div class="fade-in" role="figure" aria-label="Semantic HTML layout">
+            <p class="section-label" style="margin-bottom:1rem;"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Semantic Layout</p>
+            <div class="sem-layout">
+              <div class="sem-el header">&lt;header&gt; — Site branding &amp; navigation</div>
+              <div class="sem-el nav">&lt;nav&gt; — Navigation links</div>
+              <div class="sem-row">
+                <div class="sem-el main">&lt;main&gt;&lt;article&gt; — Primary content</div>
+                <div class="sem-el aside">&lt;aside&gt; — Sidebar</div>
+              </div>
+              <div class="sem-el footer">&lt;footer&gt; — Copyright &amp; links</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Semantic Elements -->
+    <section class="section" aria-labelledby="html-semantic">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-tags" aria-hidden="true"></i> Semantics</p>
+        <h2 class="section-title" id="html-semantic">Semantic HTML Elements</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          Semantic HTML uses elements whose names describe their meaning, improving accessibility, SEO, and maintainability.
+        </p>
+
+        <div class="grid-3">
+          <div class="card fade-in">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--sky);">&lt;header&gt; / &lt;footer&gt;</h3>
+            <p class="card-body">Define the introductory and concluding sections of a page or article.</p>
+          </div>
+          <div class="card fade-in delay-1">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--lavender);">&lt;nav&gt;</h3>
+            <p class="card-body">Groups navigation links; screen readers announce it as a navigation landmark.</p>
+          </div>
+          <div class="card fade-in delay-2">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--emerald);">&lt;main&gt;</h3>
+            <p class="card-body">The dominant content of the document — there should be only one per page.</p>
+          </div>
+          <div class="card fade-in">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--rose);">&lt;article&gt;</h3>
+            <p class="card-body">Self-contained content that can stand independently, like a blog post or news story.</p>
+          </div>
+          <div class="card fade-in delay-1">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--amber);">&lt;section&gt;</h3>
+            <p class="card-body">Groups thematically related content within a document, usually with a heading.</p>
+          </div>
+          <div class="card fade-in delay-2">
+            <h3 class="card-title" style="font-family:var(--font-mono);color:var(--sky);">&lt;aside&gt;</h3>
+            <p class="card-body">Content tangentially related to the main content — sidebars, call-out boxes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Forms -->
+    <section class="section section-alt" aria-labelledby="html-forms">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Forms &amp; Inputs</p>
+        <h2 class="section-title" id="html-forms">HTML Forms and Inputs</h2>
+
+        <div class="grid-2" style="gap:2.5rem;align-items:flex-start;margin-top:1.5rem;">
+          <div>
+            <p class="section-body" style="margin-bottom:1.5rem;">
+              Forms are the primary way users interact with web applications — from login pages to search bars and checkout flows. HTML provides a rich set of input types for collecting different kinds of data.
+            </p>
+
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-filename">form.html</span>
+              </div>
+              <pre><code><span class="tok-tag">&lt;form</span> <span class="tok-attr">method=</span><span class="tok-val">"POST"</span> <span class="tok-attr">action=</span><span class="tok-val">"/submit"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for=</span><span class="tok-val">"name"</span><span class="tok-tag">&gt;</span><span class="tok-str">Full Name</span><span class="tok-tag">&lt;/label&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type=</span><span class="tok-val">"text"</span>
+         <span class="tok-attr">id=</span><span class="tok-val">"name"</span>
+         <span class="tok-attr">required</span>
+         <span class="tok-attr">placeholder=</span><span class="tok-val">"Jane Smith"</span><span class="tok-tag">&gt;</span>
+
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for=</span><span class="tok-val">"skill"</span><span class="tok-tag">&gt;</span><span class="tok-str">Primary Skill</span><span class="tok-tag">&lt;/label&gt;</span>
+  <span class="tok-tag">&lt;select</span> <span class="tok-attr">id=</span><span class="tok-val">"skill"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-tag">&gt;</span><span class="tok-str">HTML</span><span class="tok-tag">&lt;/option&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-tag">&gt;</span><span class="tok-str">CSS</span><span class="tok-tag">&lt;/option&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-tag">&gt;</span><span class="tok-str">JavaScript</span><span class="tok-tag">&lt;/option&gt;</span>
+  <span class="tok-tag">&lt;/select&gt;</span>
+
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">type=</span><span class="tok-val">"submit"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-str">Submit</span>
+  <span class="tok-tag">&lt;/button&gt;</span>
+<span class="tok-tag">&lt;/form&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <!-- Live form demo -->
+          <div>
+            <div class="demo-box">
+              <div class="demo-header">
+                <i class="fa-solid fa-play" aria-hidden="true" style="color:var(--emerald);"></i>
+                Live Form Demo
+              </div>
+              <div class="demo-body">
+                <form id="html-demo-form" novalidate>
+                  <div style="margin-bottom:1rem;">
+                    <label for="demo-name" style="display:block;font-size:.85rem;font-weight:500;margin-bottom:.4rem;">Full Name</label>
+                    <input type="text" id="demo-name" class="demo-input" placeholder="Enter your name" required aria-required="true" />
+                  </div>
+                  <div style="margin-bottom:1rem;">
+                    <label for="demo-skill" style="display:block;font-size:.85rem;font-weight:500;margin-bottom:.4rem;">Primary Skill</label>
+                    <select id="demo-skill" class="demo-input" aria-label="Select your primary skill">
+                      <option value="HTML">HTML</option>
+                      <option value="CSS">CSS</option>
+                      <option value="JavaScript">JavaScript</option>
+                      <option value="Bootstrap">Bootstrap</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Form
+                  </button>
+                </form>
+                <div id="html-demo-output" class="demo-output" aria-live="polite" role="status">
+                  // Output will appear here after submit…
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Tables & Lists -->
+    <section class="section" aria-labelledby="html-tables">
+      <div class="container">
+        <p class="section-label"><i class="fa-solid fa-table" aria-hidden="true"></i> Tables &amp; Lists</p>
+        <h2 class="section-title" id="html-tables">Tables and Lists</h2>
+
+        <div class="grid-2" style="gap:2.5rem;margin-top:1.5rem;">
+          <!-- Table example -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">HTML Table</h3>
+            <div style="overflow-x:auto;">
+              <table class="styled-table" aria-label="Sample HTML elements table">
+                <thead>
+                  <tr><th>Element</th><th>Type</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code class="html-tag">&lt;table&gt;</code></td><td>Block</td><td>Container for tabular data</td></tr>
+                  <tr><td><code class="html-tag">&lt;thead&gt;</code></td><td>Block</td><td>Table header group</td></tr>
+                  <tr><td><code class="html-tag">&lt;tbody&gt;</code></td><td>Block</td><td>Table body group</td></tr>
+                  <tr><td><code class="html-tag">&lt;tr&gt;</code></td><td>Row</td><td>Table row</td></tr>
+                  <tr><td><code class="html-tag">&lt;th&gt;</code></td><td>Cell</td><td>Header cell (bold + centred)</td></tr>
+                  <tr><td><code class="html-tag">&lt;td&gt;</code></td><td>Cell</td><td>Standard data cell</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Lists -->
+          <div>
+            <h3 class="card-title" style="margin-bottom:1rem;">HTML Lists</h3>
+            <div class="grid-2" style="gap:1rem;">
+              <div class="card" style="padding:1.2rem;">
+                <p style="font-family:var(--font-mono);font-size:.78rem;color:var(--sky);margin-bottom:.75rem;">&lt;ul&gt; — Unordered</p>
+                <ul style="list-style:disc;padding-left:1.2rem;color:var(--text-secondary);font-size:.88rem;">
+                  <li style="margin-bottom:.3rem;">HTML</li>
+                  <li style="margin-bottom:.3rem;">CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:1.2rem;">
+                <p style="font-family:var(--font-mono);font-size:.78rem;color:var(--emerald);margin-bottom:.75rem;">&lt;ol&gt; — Ordered</p>
+                <ol style="padding-left:1.2rem;color:var(--text-secondary);font-size:.88rem;">
+                  <li style="margin-bottom:.3rem;">Design</li>
+                  <li style="margin-bottom:.3rem;">Code</li>
+                  <li>Deploy</li>
+                </ol>
+              </div>
+            </div>
+            <div class="info-box" style="margin-top:1rem;">
+              Use <strong style="color:var(--lavender);">&lt;ul&gt;</strong> for unordered items (nav links, feature lists) and <strong style="color:var(--lavender);">&lt;ol&gt;</strong> when sequence matters (steps, rankings).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="section section-alt" aria-labelledby="html-reflect">
+      <div class="container" style="max-width:800px;">
+        <div class="reflection">
+          <h2 class="reflection-title" id="html-reflect">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            Reflection
+          </h2>
+          <p>
+            Learning HTML changed how I read websites. Where I used to see a finished page, I now see a hierarchy of elements — headers defining content structure, semantic landmarks guiding screen reader navigation, and carefully chosen input types constraining data collection at the source.
+          </p>
+          <p style="margin-top:1rem;">
+            HTML's role in Full Stack Development is foundational but often underestimated. The semantic choices made at the markup level propagate up through CSS styling and JavaScript DOM targeting, and even influence how search engines index content. Writing good HTML is not just about making content appear — it is about communicating the meaning of that content to every possible consumer of the page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Navigation -->
+    <div class="container">
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="fullstack.html" class="page-nav-btn">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span class="nav-label"><span class="nav-hint">Previous</span>Full Stack</span>
+        </a>
+        <a href="css.html" class="page-nav-btn">
+          <span class="nav-label" style="text-align:right;"><span class="nav-hint">Next</span>CSS</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-code" aria-hidden="true"></i> Full Stack ePortfolio</p>
+        <p class="footer-meta">Student Name Placeholder &nbsp;·&nbsp; Student ID: XXXXXXX</p>
+        <p class="footer-meta">Course: Full Stack Development &nbsp;·&nbsp; Academic Year 2024/25</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
